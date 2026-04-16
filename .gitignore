@@ -29,3 +29,9 @@ Thumbs.db
 
 # Pulled open-source archives (keep out of git history)
 Assets/OpenSource/Raw/
+
+# crypto_bot
+crypto_bot/.env
+crypto_bot/.venv/
+__pycache__/
+*.pyc

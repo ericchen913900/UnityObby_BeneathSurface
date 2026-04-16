@@ -1,0 +1,39 @@
+# Short-the-top-gainers bot config.
+# Strategy: periodically scan Binance USDT-M perpetuals, rank by 24h %
+# change, and open short positions on the most overextended movers.
+
+scan:
+  # Poll interval in seconds between scans.
+  interval_seconds: 60
+  # Only consider symbols whose 24h quote volume >= this (USDT).
+  min_quote_volume_usdt: 20_000_000
+  # Minimum 24h % gain required before a symbol is shortable.
+  min_gain_pct: 15.0
+  # Maximum 24h % gain; skip parabolic moves that are too risky.
+  max_gain_pct: 200.0
+  # Top-N gainers to short each scan, after filters.
+  top_n: 3
+  # Suffix filter for symbols (Binance USDT-M uses USDT).
+  quote: USDT
+  # Symbols to always exclude (e.g. stablecoin events, delistings).
+  blacklist:
+    - USDCUSDT
+    - BUSDUSDT
+    - FDUSDUSDT
+    - TUSDUSDT
+
+trade:
+  # Leverage for short positions. Keep conservative.
+  leverage: 3
+  # USDT notional per position (before leverage). Position size
+  # in contracts = (notional * leverage) / price.
+  notional_usdt: 50
+  # Max concurrent open short positions.
+  max_open_positions: 5
+  # Reduce-only take-profit (% below entry) and stop-loss (% above entry).
+  take_profit_pct: 4.0
+  stop_loss_pct: 6.0
+  # Don't re-enter a symbol within this cooldown (seconds).
+  cooldown_seconds: 3600
+  # Order type: "market" or "limit". Limit uses last price.
+  order_type: market
